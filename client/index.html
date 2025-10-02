@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azure Avatar - Simple PoC</title>
+    <style>
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system;
+        margin: 40px;
+        max-width: 600px;
+      }
+      h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      video {
+        width: 100%;
+        max-width: 560px;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      input {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        background: #0066cc;
+        color: white;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: #0052a3;
+      }
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+      .note {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.5;
+      }
+      .examples {
+        margin: 20px 0;
+      }
+      .examples h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #333;
+      }
+      .example-btn {
+        display: inline-block;
+        margin: 4px 4px 4px 0;
+        padding: 6px 12px;
+        font-size: 13px;
+        background: #f0f0f0;
+        color: #333;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .example-btn:hover {
+        background: #e0e0e0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Azure Avatar - Lisa (casual-sitting)</h1>
+    <p class="note">
+      Type your message and click "Speak" to see the avatar in action.
+    </p>
+
+    <video id="avatarVideo" autoplay playsinline controls></video>
+
+    <div class="controls">
+      <input
+        id="line"
+        placeholder="Type something for Lisa to say..."
+        value="Hello! I'm Lisa, your AI assistant."
+      />
+      <button id="speakBtn">Speak</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+
+    <div class="examples">
+      <h3>Example sentences (click to use):</h3>
+      <div class="example-btn" data-text="Hello! I'm Lisa, your AI assistant.">
+        🇬🇧 English greeting
+      </div>
+      <div
+        class="example-btn"
+        data-text="The weather is beautiful today. I hope you're having a great day!"
+      >
+        🇬🇧 Weather
+      </div>
+      <div
+        class="example-btn"
+        data-text="Dobrý den! Jsem Lisa, vaše asistentka s umělou inteligencí."
+      >
+        🇨🇿 Czech greeting
+      </div>
+      <div
+        class="example-btn"
+        data-text="Dnes je krásné počasí. Doufám, že máte skvělý den!"
+      >
+        🇨🇿 Počasí
+      </div>
+      <div
+        class="example-btn"
+        data-text="Rád bych vám pomohl s vaším projektem. Co potřebujete?"
+      >
+        🇨🇿 Nabídka pomoci
+      </div>
+      <div
+        class="example-btn"
+        data-text="Umělá inteligence mění způsob, jakým pracujeme a komunikujeme."
+      >
+        🇨🇿 AI téma
+      </div>
+      <div
+        class="example-btn"
+        data-text="Praha je nádherné město s bohatou historií a kulturou."
+      >
+        🇨🇿 Praha
+      </div>
+      <div
+        class="example-btn"
+        data-text="Děkuji za váš čas a těším se na další spolupráci!"
+      >
+        🇨🇿 Poděkování
+      </div>
+    </div>
+
+    <p class="note">
+      💡 Check the browser console (F12) for detailed logs and any errors.
+    </p>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
